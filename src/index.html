@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'none'" />
+  <title>Tomato Timer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app" data-mode="focus">
+    <header class="header">
+      <div class="logo" aria-hidden="true">🍅</div>
+      <h1>토마토 타이머</h1>
+      <p class="subtitle">집중하고, 쉬고, 다시 집중하기</p>
+    </header>
+
+    <nav class="modes" aria-label="타이머 모드">
+      <button type="button" class="mode-btn is-active" data-mode="focus">집중</button>
+      <button type="button" class="mode-btn" data-mode="short">짧은 휴식</button>
+      <button type="button" class="mode-btn" data-mode="long">긴 휴식</button>
+    </nav>
+
+    <section class="timer-card" aria-live="polite">
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 220 220" role="img" aria-label="남은 시간 진행률">
+          <circle class="ring-bg" cx="110" cy="110" r="96" />
+          <circle class="ring-fg" id="ringFg" cx="110" cy="110" r="96" />
+        </svg>
+        <div class="ring-center">
+          <div class="mode-label" id="modeLabel">집중 시간</div>
+          <div class="time" id="timeDisplay">25:00</div>
+          <div class="task-display" id="taskDisplay">지금 할 일을 입력해 보세요</div>
+        </div>
+      </div>
+
+      <div class="cycle" id="cycleDots" aria-label="오늘의 포모도로 사이클">
+        <span class="dot" data-index="0">🍅</span>
+        <span class="dot" data-index="1">🍅</span>
+        <span class="dot" data-index="2">🍅</span>
+        <span class="dot" data-index="3">🍅</span>
+      </div>
+      <p class="cycle-text" id="cycleText">1번째 토마토를 시작해요</p>
+
+      <div class="controls">
+        <button type="button" class="btn btn-primary" id="startPauseBtn">시작</button>
+        <button type="button" class="btn" id="resetBtn">초기화</button>
+        <button type="button" class="btn" id="skipBtn">건너뛰기</button>
+      </div>
+    </section>
+
+    <section class="today">
+      <h2>오늘의 수확</h2>
+      <div class="stats">
+        <div class="stat"><strong id="todayCount">0</strong><span>완료한 토마토</span></div>
+        <div class="stat"><strong id="todayMinutes">0분</strong><span>집중 시간</span></div>
+        <div class="stat"><strong id="todayCycles">0</strong><span>완료한 사이클</span></div>
+      </div>
+    </section>
+
+    <section class="task">
+      <label for="taskInput">지금 집중할 일</label>
+      <input id="taskInput" type="text" maxlength="120" placeholder="예: 베이글코드 면접 준비" autocomplete="off" />
+    </section>
+
+    <section class="settings">
+      <h2>설정</h2>
+
+      <label class="slider-row" for="focusRange">
+        <span>집중 <output id="focusValue">25분</output></span>
+        <input id="focusRange" type="range" min="5" max="60" step="1" value="25" />
+      </label>
+
+      <label class="slider-row" for="shortRange">
+        <span>짧은 휴식 <output id="shortValue">5분</output></span>
+        <input id="shortRange" type="range" min="1" max="30" step="1" value="5" />
+      </label>
+
+      <label class="slider-row" for="longRange">
+        <span>긴 휴식 <output id="longValue">15분</output></span>
+        <input id="longRange" type="range" min="5" max="60" step="1" value="15" />
+      </label>
+
+      <label class="toggle-row">
+        <span>다음 세션 자동 시작</span>
+        <input id="autoStartToggle" type="checkbox" />
+      </label>
+
+      <label class="toggle-row">
+        <span>완료 알림음</span>
+        <input id="soundToggle" type="checkbox" checked />
+      </label>
+    </section>
+
+    <footer class="footer">25분 집중 · 5분 휴식 · 4번마다 15분 긴 휴식</footer>
+  </main>
+  <script src="renderer.js"></script>
+</body>
+</html>
